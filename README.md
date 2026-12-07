@@ -8,10 +8,10 @@ DOJ OMS brings the tools commonly used throughout DOJRP operations into one stan
 
 Rather than keeping patrol tracking, Career Progression, department requirements, department resources, CAD access, Penal Code references, report preparation, statistics, and member information scattered across multiple locations, DOJ OMS provides a single workspace designed around the active profile and their department.
 
-> **Current Release:** v2.0.0  
+> **Current Release:** v2.1.0  
 > **Platform:** Windows 10 / Windows 11  
 > **Release Channel:** Stable  
-> **Supported Departments:** BCSO, SAHP, LSPD & Civilian Operations
+> **Supported Departments:** BCSO, SAHP, LSPD, LSFD & Civilian Operations
 
 ---
 
@@ -22,14 +22,14 @@ The latest stable version of DOJ OMS is available through the **Releases** secti
 ### Installation
 
 1. Open the latest DOJ OMS release.
-2. Download the latest `DOJ_OMS_Setup` installer.
+2. Download the `DOJ_OMS_Setup_v2.1.0.exe` installer.
 3. Run the installer.
 4. Complete the Windows installation prompts.
 5. Launch **DOJ OMS**.
-6. Complete the v2.0.0 DOJRP membership verification when prompted.
+6. Complete DOJRP membership verification when prompted.
 7. Create or select your Officer Profile.
 
-Existing users can install v2.0.0 over their current installation. The modern application is designed to preserve supported locally stored profiles, patrol history, statistics, Career Progression, and application data during normal upgrades. Back up important local data before updating.
+Existing users can install v2.1.0 over their current installation. The modern application is designed to preserve supported locally stored profiles, patrol history, statistics, Career Progression, and application data during normal upgrades. Back up important local data before updating.
 
 DOJ OMS includes an integrated update system that notifies users about available releases after profile selection. Users can choose **Later** or **View Release**.
 
@@ -47,7 +47,9 @@ Current functionality includes:
 - Patrol session tracking
 - Department, subdivision, business, and criminal-organization activity tracking
 - Patrol history
-- Patrol statistics
+- Patrol statistics and department-specific Analytics
+- Monthly Patrol Reports with PDF export and printing
+- Department profile archiving, restoration, and permanent deletion
 - BCSO, SAHP, LSPD & Civilian Career Progression
 - Rank History
 - Promotion and demotion tracking
@@ -55,7 +57,7 @@ Current functionality includes:
 - Department-specific qualifying activity tracking
 - Department patrol-log integration
 - Automatic patrol-log prefilling
-- Automatic patrol-log timezone handling
+- Automatic patrol-log timezone handling where supported
 - Department, subdivision, business, and criminal-organization resource libraries
 - Quick Resources
 - Direct DOJRP CAD access
@@ -98,9 +100,10 @@ Current department support includes:
 - Blaine County Sheriff's Office
 - San Andreas Highway Patrol
 - Los Santos Police Department
+- Los Santos Fire Department
 - Civilian Operations
 
-The architecture supports both law-enforcement and Civilian workflows while establishing the foundation for additional department types in future releases.
+The architecture supports law-enforcement, Fire Department, and Civilian workflows within a single application.
 
 ---
 
@@ -170,6 +173,27 @@ LSPD integration includes:
 - Report Builder integration
 
 DOJ OMS automatically adapts supported LSPD functionality according to the active Officer Profile and patrol assignment.
+
+---
+
+## Los Santos Fire Department
+
+DOJ OMS provides operational support for the **Los Santos Fire Department (LSFD)**, including 24 department ranks and official department and subdivision branding.
+
+Supported LSFD assignments include:
+
+- General Patrol
+- Division of Special Operations — DSO
+- Office of Fire Investigations — OFI
+- SAN FIRE
+- Tactical Support Unit — TSU
+- Lifeguard
+- Fire Training Division — FTD
+- Fleet Services Division
+
+LSFD integration includes patrol and subdivision timing, Manage Divisions, Patrol History, Fire-specific Activity Review, official Patrol Log prefilling, Fire and EMS call statistics, Monthly Patrol Reports, Department Resources, and Discord Rich Presence.
+
+Detailed LSFD Career Progression and promotion-requirement tracking are planned for a future release. Subdivision membership is configured independently of department rank.
 
 ---
 
@@ -246,6 +270,18 @@ Career information remains isolated to the individual profile. Multiple profiles
 
 ---
 
+# Department Management
+
+Department Management allows members to manage multiple department profiles without losing their existing records.
+
+- Archive inactive profiles while preserving their locally stored history.
+- Restore archived profiles before accessing their historical activity again.
+- Permanently delete unwanted profiles using a typed `DELETE` confirmation.
+
+Archiving is recommended when a member may return to a department later. Permanent deletion is irreversible.
+
+---
+
 # Career Progression
 
 Career Progression provides a personal workspace for tracking objective department progression requirements alongside the officer's existing patrol activity.
@@ -275,7 +311,7 @@ Depending on the department and current rank, DOJ OMS can track information incl
 
 Career Progression uses applicable patrol activity already recorded within DOJ OMS when evaluating supported patrol-hour requirements.
 
-Each Officer Profile maintains its own independent Career Progression record.
+Each supported Officer Profile maintains its own independent Career Progression record. Detailed LSFD Career Progression is not included in v2.1.0.
 
 ![DOJ OMS Career Progression](screenshots/career-progression.PNG)
 
@@ -438,7 +474,7 @@ For ranks with objective requirements, DOJ OMS can compare locally tracked infor
 
 # Member Verification
 
-DOJ OMS v2.0.0 includes release-specific DOJRP membership verification for protected department material.
+DOJ OMS includes DOJRP membership verification for protected department material.
 
 Members complete verification for the current application release using their DOJRP identity and website profile. The registration process also records the application version.
 
@@ -470,6 +506,8 @@ Members can:
 DOJ OMS independently tracks time spent within supported assignments or organizations while maintaining the total duration of the patrol.
 
 Available patrol activity automatically changes according to the active profile's department. Civilian Operations can track General Civilian activity as well as timed Business and Criminal Organization activity within the same patrol.
+
+FiveM and TeamSpeak application checks can be disabled through Settings when appropriate, allowing patrol tracking on a separate computer. Members remain responsible for complying with department activity policies.
 
 ![DOJ OMS Patrol Management](screenshots/patrol.png)
 
@@ -509,6 +547,21 @@ DOJ OMS can detect tracked Port Authority, Special Intelligence Division, and Tr
 
 Information that cannot be reliably determined by OMS remains for the officer to complete.
 
+### LSFD
+
+Fire Department Activity Review prepares supported profile information, patrol start and end times, and tracked subdivision activity. Members may optionally provide:
+
+- Fire Calls
+- EMS Calls
+- Patrol Server
+- EMS Certification
+- Stations Staffed
+- Patrol Narrative
+
+OMS uses recorded subdivision activity to prepare supported subdivision selections and durations. Information not tracked or entered in OMS remains for the member to complete, including the applicable UTC offset and activity-specific details.
+
+Unlike law-enforcement patrol logs, Fire Department logs require substantial manual review and completion. OMS opens the official form with supported information prefilled; the member remains responsible for reviewing and submitting it.
+
 ### Civilian Operations
 
 Civilian Patrol Log integration prepares supported information from completed Civilian activity and provides a review step before opening the official Patrol Log.
@@ -545,11 +598,11 @@ Because patrol history is associated with individual Officer Profiles, users wit
 
 ---
 
-# Patrol Statistics
+# Patrol Statistics & Analytics
 
 DOJ OMS automatically calculates statistics using locally stored patrol history.
 
-The Statistics interface provides information such as:
+The Analytics interface provides information such as:
 
 - Total patrol time
 - Total completed patrols
@@ -563,7 +616,19 @@ Statistics can be viewed across supported periods such as **All Time** and **Thi
 
 Statistics remain associated with the profile responsible for the patrol activity.
 
+For LSFD profiles, Analytics also displays reported Fire Calls, EMS Calls, subdivision activity, and pending patrol logs. Call totals are derived from optional Activity Review entries; unreported calls are not treated as zero.
+
 ![DOJ OMS Patrol Statistics](screenshots/statistics.png)
+
+---
+
+# Monthly Patrol Reports
+
+Members can generate a formatted Monthly Patrol Report from Analytics for a selected previous month or the current month to date.
+
+Reports include applicable profile and department information, monthly activity totals, completed patrols, pending patrol logs, assignment activity, and individual patrol history. LSFD reports include applicable reported Fire and EMS call statistics.
+
+Reports can be previewed, opened as PDF documents, and printed. Current-month reports are identified as month-to-date reports. Monthly reporting notifications remain available for the previous completed month.
 
 ---
 
@@ -610,6 +675,17 @@ Supported LSPD subdivision libraries provide direct access to applicable SOPs, p
 External resources open through the user's default browser.
 
 Supported locally packaged resources can be opened directly through DOJ OMS.
+
+### LSFD
+
+The LSFD Department Resources tab contains 41 department-wide links organized into four sections:
+
+- LSFD Department Documents & Resources
+- LSFD Forms
+- FTO Departmental Training Resources
+- Fire Training Department Resources
+
+Individual resource libraries are also available for DSO, OFI, SAN FIRE, TSU, Lifeguard, Fire Training Division, and Fleet Services Division, according to the member's configured assignments. Resources include official documents, forms, rosters, structures, training materials, and applications. External links open in the default browser.
 
 ### Civilian Operations
 
@@ -737,6 +813,10 @@ During law-enforcement patrols, Rich Presence can reflect supported information 
 
 When not actively tracking a law-enforcement patrol, DOJ OMS can display randomized department-appropriate status messages.
 
+### Fire Department
+
+LSFD Rich Presence follows the existing duty-state approach, with randomized humorous Fire Department sayings while off duty and supported patrol state, assignment, and elapsed activity information while on duty.
+
 ### Civilian Operations
 
 Civilian Operations uses a separate Rich Presence experience and does **not** use law-enforcement "On Duty," "Off Duty," or 10-code terminology.
@@ -765,6 +845,8 @@ Settings provide access to supported options including:
 
 - Officer Profile management
 - Profile switching
+- Department profile archiving, restoration, and permanent deletion
+- Configurable FiveM and TeamSpeak application checks
 - General application preferences
 - Startup behavior
 - Appearance accent colors (Classic Blue, Teal, Purple, and Amber)
@@ -814,6 +896,8 @@ Supported information such as:
 - Officer Profiles
 - Patrol history
 - Assignment timing
+- Optional Fire Department patrol review information
+- Archived department profile records
 - Patrol statistics
 - Career Progression
 - Rank History
@@ -846,7 +930,7 @@ Run the installer and complete the Windows installation process.
 
 ### 3. Verify
 
-Complete the DOJRP membership verification required for v2.0.0. Verification controls access to protected Department Resources.
+Complete DOJRP membership verification when prompted. Verification controls access to protected Department Resources.
 
 ### 4. Create or Select a Profile
 
@@ -860,33 +944,17 @@ Use Overview and the main navigation to access patrol functionality, Career Prog
 
 # Current Version
 
-**DOJ OMS v2.0.0 — Stable**
+**DOJ OMS v2.1.0 — Stable**
 
-v2.0.0 provides operational and Career Progression support for:
+Operational support is available for BCSO, SAHP, LSPD, LSFD, and Civilian Operations. Detailed Career Progression remains available for BCSO, SAHP, LSPD, and Civilian Operations.
 
-**Blaine County Sheriff's Office**  
-**San Andreas Highway Patrol**  
-**Los Santos Police Department**  
-**Civilian Operations**
+### What's New in v2.1.0
 
-### What's New in v2.0.0
+- **DEV-037 — Fire Department Integration:** LSFD profiles, 24 department ranks, seven subdivisions, official branding, patrol tracking, Activity Review, official log prefilling, department-specific Analytics, resource libraries, and Discord Rich Presence.
+- **DEV-028 — Monthly Patrol Reports:** formatted monthly reports, PDF export and printing, month-to-date reporting, assignment totals, patrol history, and reporting notifications.
+- **DEV-039 — Department Management:** archive, restore, and permanently delete department profiles with confirmation safeguards.
 
-v2.0.0 replaces the Classic v1.7.0 interface with a modern PySide6/QML desktop experience while retaining the core multi-department operational tools.
-
-Major additions and improvements include:
-
-- Completely redesigned interface, Overview Dashboard, navigation, and profile management
-- Modernized Patrol Operations, Patrol History, Analytics, and Career Progression screens
-- Updated department-specific patrol-log prefilling and time-zone handling
-- Reorganized Department Resources with Documents, Forms, and subdivision groupings
-- Dedicated Support Center with categorized FAQs, request submission, and Development Board
-- Automatically refreshed Development Board information and development status indicators
-- Release-specific membership verification with automatic status refresh
-- Dedicated access-restriction screen for denied or revoked Department Resources access
-- Slide-down update notifications with **Later** and **View Release** actions
-- Selectable interface accent colors: Classic Blue, Teal, Purple, and Amber
-- Updated Discord Rich Presence with profile information and a **Download OMS** button
-- Updated Windows packaging, application identity, and icon handling
+This release builds on the modern PySide6/QML interface introduced in v2.0.0 and retains existing supported operational and Career Progression functionality.
 
 DOJ OMS continues to distinguish between requirements it can objectively track and requirements that depend on department leadership, conduct, roleplay ability, administrative discretion, or other subjective criteria.
 
